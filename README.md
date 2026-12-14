@@ -1,19 +1,23 @@
 # scientific-calculator
 
-A modular Python CLI calculator supporting basic arithmetic, square roots, geometry, trigonometry, floor/ceiling, powers, and logarithms.
+A modular Python scientific calculator (CLI + Tkinter GUI) supporting basic arithmetic, square roots, geometry, trigonometry, floor/ceiling, powers, and logarithms.
 
 ## Project Structure
 
 ```text
 .
-├── calc.py                    # Main CLI entry point
+├── calc.py                    # CLI entry point
+├── gui_calc.py                # Tkinter GUI entry point
 ├── calculator/
 │   ├── __init__.py
 │   ├── operations.py          # Pure math functions and domain validation
 │   └── cli.py                 # Interactive terminal menus and prompts
-├── gui/                       # Future Tkinter GUI
+├── gui/
+│   ├── __init__.py
+│   └── app.py                 # Tkinter desktop GUI
 └── tests/
-    └── test_calculator.py     # Unit and CLI tests
+    ├── test_calculator.py     # Operations and CLI tests
+    └── test_gui.py            # GUI unit and widget tests
 ```
 
 ## Features
@@ -30,11 +34,19 @@ A modular Python CLI calculator supporting basic arithmetic, square roots, geome
 
 ## Usage
 
-Run the calculator:
+Run the CLI calculator:
 
 ```bash
 python3 calc.py
 ```
+
+Run the Tkinter GUI calculator:
+
+```bash
+python3 gui_calc.py
+```
+
+*(On Windows, you can use `py` in place of `python3`.)*
 
 ## Running Tests
 
