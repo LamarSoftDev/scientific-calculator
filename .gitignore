@@ -10,3 +10,5 @@ scratch/
 # macOS system files
 .DS_Store
 .DS_Store
+chat_summary.txt
+._calc.py

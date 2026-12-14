@@ -1,4 +1,4 @@
-# Text-Based Calculator
+# scientific-calculator
 
 A modular Python CLI calculator supporting basic arithmetic, square roots, geometry, trigonometry, floor/ceiling, powers, and logarithms.
 
