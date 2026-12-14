@@ -1,12 +1,18 @@
 import time
 from calculator import operations as ops
 
-def basic_math():
+def basic_math():    
+    operations = {
+        '+': ops.add,
+        '-': ops.subtract,
+        '*': ops.multiply,
+        '/': ops.divide
+    }
     mode = input("Would you like +, -, *, or /? ").strip()
-    if mode not in ("+", "-", "*", "/"):
+    operation = operations.get(mode)
+    if operation is None:
         print("Invalid operation.")
         return
-
     try:
         num = int(input("How many problems will you be working on? "))
     except ValueError:
@@ -26,14 +32,7 @@ def basic_math():
             continue
 
         try:
-            if mode == "+":
-                result = ops.add(variable_a, variable_b)
-            elif mode == "-":
-                result = ops.subtract(variable_a, variable_b)
-            elif mode == "*":
-                result = ops.multiply(variable_a, variable_b)
-            elif mode == "/":
-                result = ops.divide(variable_a, variable_b)
+            result = operation(variable_a, variable_b)
         except ZeroDivisionError as err:
             print(f"Error: {err}")
             continue
@@ -107,14 +106,18 @@ def square_details():
 
 
 def trig_mode():
+    trig_options = {
+        1: ("sin", "Enter the angle in degrees: ", ops.trig_sin, False),
+        2: ("cos", "Enter the angle in degrees: ", ops.trig_cos, False),
+        3: ("tan", "Enter the angle in degrees: ", ops.trig_tan, False),
+        4: ("asin", "Enter the value: ", ops.trig_asin, True),
+        5: ("acos", "Enter the value: ", ops.trig_acos, True),
+        6: ("atan", "Enter the value: ", ops.trig_atan, True)
+    }
     while True:
         print("\nTrigonometry Mode")
-        print("1. sin")
-        print("2. cos")
-        print("3. tan")
-        print("4. asin")
-        print("5. acos")
-        print("6. atan")
+        for key, (name, _, _, _) in trig_options.items():
+            print(f"{key}. {name}")
         print("0. Back to Main Menu")
 
         try:
@@ -126,40 +129,28 @@ def trig_mode():
         if mode == 0:
             print("Returning to Main Menu")
             break
-        elif mode not in (1, 2, 3, 4, 5, 6):
-            print("Invalid Selection. Please Try Again")
+
+        selection = trig_options.get(mode)
+        if selection is None:
+            print("Invalid Selection. Please try again")
             continue
 
+        name, prompt, func, is_inverse = selection
+    
+
         try:
-            if mode in (1, 2, 3):
-                x = float(input("Enter angle in degrees: "))
-            elif mode in (4, 5):
-                x = float(input("Enter value (-1 to 1): "))
-            else:
-                x = float(input("Enter value: "))
+            x = float(input(prompt))
         except ValueError:
             print("Invalid input. Please enter a valid number.")
             continue
 
         try:
-            if mode == 1:
-                result = ops.trig_sin(x)
-                print(f"sin({x}°) = {result:.4f}")
-            elif mode == 2:
-                result = ops.trig_cos(x)
-                print(f"cos({x}°) = {result:.4f}")
-            elif mode == 3:
-                result = ops.trig_tan(x)
-                print(f"tan({x}°) = {result:.4f}")
-            elif mode == 4:
-                rad, deg = ops.trig_asin(x)
-                print(f"asin({x}) = {rad:.4f} radians ({deg:.2f}°)")
-            elif mode == 5:
-                rad, deg = ops.trig_acos(x)
-                print(f"acos({x}) = {rad:.4f} radians ({deg:.2f}°)")
-            elif mode == 6:
-                rad, deg = ops.trig_atan(x)
-                print(f"atan({x}) = {rad:.4f} radians ({deg:.2f}°)")
+            if is_inverse:
+                rad, deg = func(x)
+                print(f"{name}({x}) = {rad:.4f} radians ({deg:.2f}°)")
+            else:
+                result = func(x)
+                print(f"{name}({x}°) = {result:.4f}")
         except ValueError as err:
             print(f"Error: {err}")
 
@@ -213,17 +204,21 @@ def log():
 
 
 def main_menu():
+    menu_options = {
+        1: ("Basic Math", basic_math),
+        2: ("Square Root", squareroot),
+        3: ("Area of Triangle", aot_details),
+        4: ("Area of Square", square_details),
+        5: ("Trigonometric Functions", trig_mode),
+        6: ("Floor", floor),
+        7: ("Ceiling", ceiling),
+        8: ("Power", power),
+        9: ("Logarithm", log)    
+    }
     while True:
         print("\nWe offer")
-        print("1. Basic Math")
-        print("2. Square Root")
-        print("3. Area of Triangle")
-        print("4. Area of Square")
-        print("5. Trigonometric Functions")
-        print("6. Floor")
-        print("7. Ceiling")
-        print("8. Power")
-        print("9. Logarithm")
+        for key, (label, _) in menu_options.items():
+            print(f"{key}. {label}")
         print("0. Exit")
 
         try:
@@ -232,29 +227,16 @@ def main_menu():
             print("Invalid input. Please enter a valid number.")
             continue
 
-        if mode == 1:
-            basic_math()
-        elif mode == 2:
-            squareroot()
-        elif mode == 3:
-            aot_details()
-        elif mode == 4:
-            square_details()
-        elif mode == 5:
-            trig_mode()
-        elif mode == 6:
-            floor()
-        elif mode == 7:
-            ceiling()
-        elif mode == 8:
-            power()
-        elif mode == 9:
-            log()
-        elif mode == 0:
+        if mode == 0:
             print("Goodbye")
             break
-        else:
-            print("Invalid Selection. Please Try Again")
+        selection = menu_options.get(mode)
+        if selection is None:
+            print("Invalid Selection. Please try again")
+            continue
+        
+        _, handler = selection
+        handler()
 
 
 def start_calculator(delay=1):
